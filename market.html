@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Prices - Krishi AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="market.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header secondary-header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="header-title">
+                <h2>Market Prices</h2>
+            </div>
+            <div class="header-actions">
+                <i class="fa-solid fa-filter" id="filter-btn" style="cursor: pointer;"></i>
+            </div>
+        </header>
+
+        <main class="market-content" id="market-content">
+            <div class="search-container">
+                <div class="search-box" style="flex-direction: column; gap: 10px; padding: 0; background: transparent; box-shadow: none; border: none;">
+                    
+                    <!-- Crop Input -->
+                    <div style="display: flex; background: white; border-radius: 14px; padding: 4px 16px; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); width: 100%; border: 1px solid rgba(16, 185, 129, 0.1);">
+                        <i class="fa-solid fa-seedling" style="color: var(--text-muted); margin-right: 12px;"></i>
+                        <input type="text" id="crop-search" placeholder="Crop (e.g., Wheat, Tomato)" autocomplete="off" style="border: none; outline: none; flex: 1; padding: 10px 0; font-size: 1rem; font-family: inherit;">
+                        <i class="fa-solid fa-microphone voice-btn" id="voice-crop-btn" style="cursor: pointer; color: var(--primary-green); padding: 5px; font-size: 1.1rem;"></i>
+                    </div>
+                    
+                    <!-- City Input -->
+                    <div style="display: flex; background: white; border-radius: 14px; padding: 4px 16px; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); width: 100%; border: 1px solid rgba(16, 185, 129, 0.1);">
+                        <i class="fa-solid fa-location-dot" style="color: var(--text-muted); margin-right: 12px; margin-left: 2px;"></i>
+                        <input type="text" id="city-search" placeholder="City or State (e.g., Pune)" autocomplete="off" style="border: none; outline: none; flex: 1; padding: 10px 0; font-size: 1rem; font-family: inherit;">
+                        <i class="fa-solid fa-microphone voice-btn" id="voice-city-btn" style="cursor: pointer; color: var(--primary-green); padding: 5px; font-size: 1.1rem;"></i>
+                    </div>
+
+                    <button id="search-btn" style="background: var(--primary-green); color: white; border: none; border-radius: 14px; padding: 14px; font-weight: 600; width: 100%; font-size: 1rem; cursor: pointer; margin-top: 4px; box-shadow: 0 6px 15px rgba(16, 185, 129, 0.25);">
+                        Search Prices
+                    </button>
+                </div>
+            </div>
+
+            <div class="loading-state hidden" id="loading-state">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <p>Fetching latest mandi prices...</p>
+            </div>
+            
+            <div class="error-state hidden" id="error-state">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <p id="error-message">Could not fetch prices. Please try again.</p>
+            </div>
+
+            <div class="market-results hidden" id="market-results">
+                <div class="results-header">
+                    <h3 id="results-title">Results</h3>
+                    <span class="date-badge" id="current-date">Today</span>
+                </div>
+                
+                <div class="price-list" id="price-list">
+                    <!-- Price cards will be injected here -->
+                </div>
+            </div>
+            
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon-wrapper">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <h3>Check Daily Mandi Prices</h3>
+                <p>Search for any crop to see the latest prices across different markets.</p>
+                <div class="popular-searches">
+                    <span>Popular:</span>
+                    <button class="tag-btn" onclick="document.getElementById('crop-search').value='Wheat'; document.getElementById('search-btn').click();">Wheat</button>
+                    <button class="tag-btn" onclick="document.getElementById('crop-search').value='Potato'; document.getElementById('search-btn').click();">Potato</button>
+                    <button class="tag-btn" onclick="document.getElementById('crop-search').value='Tomato'; document.getElementById('search-btn').click();">Tomato</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="lang.js"></script>
+    <script src="market.js"></script>
+</body>
+</html>

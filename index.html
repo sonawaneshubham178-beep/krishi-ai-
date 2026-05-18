@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Firebase Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth-guard.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="user-info">
+                <h1 data-i18n="app_title">Krishi AI</h1>
+                <p data-i18n="welcome">Welcome back, Farmer!</p>
+            </div>
+            <div class="notification-icon">
+                <i class="fa-regular fa-bell"></i>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <section class="quick-stats" onclick="navigateTo('Weather')" style="cursor: pointer;">
+                <div class="weather-hero-card">
+                    <div class="weather-hero-info">
+                        <span class="weather-hero-location"><i class="fa-solid fa-location-dot"></i> <span id="home-location">Loading...</span></span>
+                        <h2 class="weather-hero-temp" id="home-temp">--°</h2>
+                        <p class="weather-hero-desc" id="home-desc">Fetching weather</p>
+                    </div>
+                    <div class="weather-hero-icon">
+                        <i id="home-icon" class="fa-solid fa-cloud-sun"></i>
+                    </div>
+                </div>
+            </section>
+
+            <section class="menu-grid">
+                <div class="menu-card" onclick="navigateTo('AI Assistant')">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 data-i18n="nav_ai">AI Assistant</h3>
+                        <p>Smart farming help</p>
+                    </div>
+                </div>
+                <div class="menu-card" onclick="navigateTo('Weather')">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-cloud-rain"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 data-i18n="nav_weather">Weather</h3>
+                        <p>7-day forecast</p>
+                    </div>
+                </div>
+                <div class="menu-card" onclick="navigateTo('Market Prices')">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 data-i18n="nav_market">Market Prices</h3>
+                        <p>Daily mandi rates</p>
+                    </div>
+                </div>
+                <div class="menu-card" onclick="navigateTo('Disease Scan')">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 data-i18n="nav_disease">Disease Scan</h3>
+                        <p>Crop health check</p>
+                    </div>
+                </div>
+                <div class="menu-card" onclick="navigateTo('Tracker')">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 data-i18n="nav_tracker">Tracker</h3>
+                        <p>Profit & expenses</p>
+                    </div>
+                </div>
+                <div class="menu-card" onclick="window.location.href='schemes.html'">
+                    <div class="icon-wrapper" style="color: var(--primary-green); background: var(--light-green);">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Govt Schemes</h3>
+                        <p>Apply for subsidies</p>
+                    </div>
+                </div>
+                <div class="menu-card" onclick="navigateTo('Profile')">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 data-i18n="nav_profile">Profile</h3>
+                        <p>Farm settings</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="window.location.href='index.html'">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('AI Assistant')">
+                <i class="fa-solid fa-robot"></i>
+                <span>Assistant</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('Weather')">
+                <i class="fa-solid fa-cloud-sun-rain"></i>
+                <span>Weather</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('Market Prices')">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Market</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('Profile')">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </button>
+        </nav>
+    </div>
+    <script src="lang.js"></script>
+    <script src="notifications.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

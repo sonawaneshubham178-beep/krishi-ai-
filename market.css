@@ -1,0 +1,293 @@
+/* Market Prices specific styles */
+
+.market-content {
+    padding: 20px;
+    height: calc(100vh - 70px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.search-container {
+    margin-bottom: 10px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 16px;
+    padding: 8px 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    transition: all 0.3s ease;
+}
+
+.search-box:focus-within {
+    border-color: var(--primary-green);
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15);
+}
+
+.search-box i {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    margin-right: 12px;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--text-main);
+    background: transparent;
+    padding: 8px 0;
+}
+
+.search-box input::placeholder {
+    color: #a0aec0;
+}
+
+.search-box button {
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.search-box button:hover {
+    background: var(--dark-green);
+}
+
+/* Loading and Error states */
+.loading-state, .error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.loading-state i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.error-state i {
+    font-size: 2.5rem;
+    color: #e74c3c;
+    margin-bottom: 15px;
+}
+
+.loading-state p, .error-state p {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* Empty state */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 20px;
+}
+
+.empty-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(39, 174, 96, 0.2));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.empty-icon-wrapper i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+.empty-state h3 {
+    color: var(--text-main);
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.empty-state p {
+    color: var(--text-light);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.popular-searches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.popular-searches span {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.tag-btn {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--dark-green);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tag-btn:hover {
+    background: var(--primary-green);
+    color: white;
+}
+
+/* Results section */
+.market-results {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5px;
+}
+
+.results-header h3 {
+    color: var(--text-main);
+    font-size: 1.2rem;
+}
+
+.date-badge {
+    background: var(--bg-light);
+    color: var(--text-light);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.price-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.price-card {
+    background: white;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--primary-green);
+    animation: slideUp 0.4s ease forwards;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.commodity-info h4 {
+    color: var(--text-main);
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+.commodity-info .variety {
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.market-info {
+    text-align: right;
+}
+
+.market-info .market-name {
+    color: var(--dark-green);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+}
+
+.market-info .state-name {
+    color: var(--text-light);
+    font-size: 0.8rem;
+}
+
+.price-details {
+    display: flex;
+    justify-content: space-between;
+    background: var(--bg-light);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.price-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.price-col span {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.price-col strong {
+    color: var(--text-main);
+    font-size: 1rem;
+}
+
+.price-col.modal strong {
+    color: var(--primary-color);
+    font-size: 1.15rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

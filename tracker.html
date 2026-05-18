@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Tracker - Krishi AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tracker.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header secondary-header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="header-title">
+                <h2>Financial Tracker</h2>
+            </div>
+            <div class="header-actions">
+                <i class="fa-solid fa-chart-pie" style="cursor: pointer;"></i>
+            </div>
+        </header>
+
+        <main class="tracker-content" id="tracker-content">
+            <!-- Summary Dashboard -->
+            <div class="financial-summary">
+                <div class="stat-cards-grid">
+                    <div class="finance-card profit-card">
+                        <p>Total Net Profit</p>
+                        <h2 id="overall-net">₹0</h2>
+                    </div>
+                    <div class="finance-card income-card">
+                        <p>Total Income</p>
+                        <h3 id="overall-income">₹0</h3>
+                    </div>
+                    <div class="finance-card expense-card">
+                        <p>Total Expenses</p>
+                        <h3 id="overall-expense">₹0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Transaction Section -->
+            <div class="add-transaction">
+                <h3>Add Annual Record</h3>
+                
+                <form id="financial-form" class="transaction-form">
+                    <div class="input-group">
+                        <label>Year / Season</label>
+                        <div class="amount-input-wrapper">
+                            <i class="fa-regular fa-calendar"></i>
+                            <input type="text" id="t-year" placeholder="e.g., 2024 or Kharif 2024" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Total Profit / Income (₹)</label>
+                        <div class="amount-input-wrapper income-border">
+                            <i class="fa-solid fa-indian-rupee-sign" style="color: var(--primary-green);"></i>
+                            <input type="number" id="t-income" placeholder="Total sales & subsidies" required min="0">
+                        </div>
+                    </div>
+
+                    <h4 class="expenses-title">Expenses Breakdown (₹)</h4>
+                    
+                    <div class="expenses-grid">
+                        <div class="input-group">
+                            <label>Worker Cost</label>
+                            <div class="amount-input-wrapper expense-border">
+                                <i class="fa-solid fa-users" style="color: #ef4444;"></i>
+                                <input type="number" id="t-worker" placeholder="0" required min="0">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Fertilizer/Seeds</label>
+                            <div class="amount-input-wrapper expense-border">
+                                <i class="fa-solid fa-seedling" style="color: #ef4444;"></i>
+                                <input type="number" id="t-fertilizer" placeholder="0" required min="0">
+                            </div>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label>Other Expenses</label>
+                            <div class="amount-input-wrapper expense-border">
+                                <i class="fa-solid fa-receipt" style="color: #ef4444;"></i>
+                                <input type="number" id="t-other" placeholder="0" required min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Calculation Preview -->
+                    <div class="live-preview" id="live-preview" style="display: none;">
+                        <div class="preview-row">
+                            <span>Expected Expenses:</span>
+                            <span id="preview-exp">₹0</span>
+                        </div>
+                        <div class="preview-row bold">
+                            <span>Expected Profit:</span>
+                            <span id="preview-net">₹0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        Save Record
+                    </button>
+                </form>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="history-section">
+                <div class="history-header">
+                    <h3>Financial History</h3>
+                    <button id="clear-data-btn" class="clear-btn">Clear All</button>
+                </div>
+                
+                <div class="empty-history hidden" id="empty-history">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <p>No records found. Start adding your farming data!</p>
+                </div>
+
+                <div class="transaction-list" id="record-list">
+                    <!-- Records injected here by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Edit Record Modal -->
+    <div id="edit-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Edit Financial Record</h3>
+            <form id="edit-form" class="transaction-form">
+                <input type="hidden" id="edit-id">
+                <div class="input-group">
+                    <label>Year / Season / Date</label>
+                    <div class="amount-input-wrapper">
+                        <i class="fa-regular fa-calendar"></i>
+                        <input type="text" id="e-year" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Total Profit / Income (₹)</label>
+                    <div class="amount-input-wrapper income-border">
+                        <i class="fa-solid fa-indian-rupee-sign" style="color: var(--primary-green);"></i>
+                        <input type="number" id="e-income" required min="0">
+                    </div>
+                </div>
+                <div class="expenses-grid">
+                    <div class="input-group">
+                        <label>Worker Cost</label>
+                        <div class="amount-input-wrapper expense-border">
+                            <input type="number" id="e-worker" required min="0">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Fertilizer/Seeds</label>
+                        <div class="amount-input-wrapper expense-border">
+                            <input type="number" id="e-fertilizer" required min="0">
+                        </div>
+                    </div>
+                    <div class="input-group full-width">
+                        <label>Other Expenses</label>
+                        <div class="amount-input-wrapper expense-border">
+                            <input type="number" id="e-other" required min="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" onclick="closeEditModal()">Cancel</button>
+                    <button type="submit" class="submit-btn" style="margin-top: 0;">Update Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="lang.js"></script>
+    <script src="tracker.js"></script>
+</body>
+</html>

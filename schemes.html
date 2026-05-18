@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Schemes - Krishi AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="schemes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header secondary-header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="header-title">
+                <h2>Govt Schemes</h2>
+            </div>
+            <div class="header-actions">
+                <i class="fa-solid fa-landmark" style="cursor: default;"></i>
+            </div>
+        </header>
+
+        <main class="schemes-content" id="schemes-content">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="scheme-search" placeholder="Search schemes by name..." autocomplete="off">
+                    <i class="fa-solid fa-microphone voice-btn" id="voice-scheme-btn" style="cursor: pointer; color: var(--primary-green); padding: 5px; font-size: 1.1rem; margin-left: 10px;"></i>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-section">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-type="all">All</button>
+                    <button class="filter-btn" data-type="central">Central</button>
+                    <button class="filter-btn" data-type="state">State</button>
+                </div>
+                
+                <div class="category-scroll" id="category-filters">
+                    <button class="cat-btn active" data-cat="all">All Categories</button>
+                    <button class="cat-btn" data-cat="Subsidy">Subsidy</button>
+                    <button class="cat-btn" data-cat="Insurance">Insurance</button>
+                    <button class="cat-btn" data-cat="Loan">Loan</button>
+                    <button class="cat-btn" data-cat="Pension">Pension</button>
+                    <button class="cat-btn" data-cat="Irrigation">Irrigation</button>
+                    <button class="cat-btn" data-cat="Equipment">Equipment</button>
+                    <button class="cat-btn" data-cat="Seeds">Seeds</button>
+                </div>
+            </div>
+
+            <!-- Schemes List -->
+            <div class="schemes-list" id="schemes-list">
+                <!-- Cards injected here via JS -->
+            </div>
+            
+            <div class="empty-state hidden" id="empty-state">
+                <i class="fa-solid fa-folder-open"></i>
+                <p>No schemes found matching your search.</p>
+            </div>
+        </main>
+
+        <!-- Details Modal -->
+        <div class="scheme-modal hidden" id="scheme-modal">
+            <div class="modal-content">
+                <button class="close-modal-btn" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-header">
+                    <span class="modal-badge" id="modal-type">Central Scheme</span>
+                    <h2 id="modal-title">Scheme Title</h2>
+                    <span class="modal-category" id="modal-category"><i class="fa-solid fa-tag"></i> Category</span>
+                </div>
+                <div class="modal-body">
+                    <div class="info-section">
+                        <h3><i class="fa-solid fa-circle-info"></i> About Scheme</h3>
+                        <p id="modal-desc">Description</p>
+                    </div>
+                    <div class="info-section">
+                        <h3><i class="fa-solid fa-user-check"></i> Eligibility</h3>
+                        <ul id="modal-eligibility"></ul>
+                    </div>
+                    <div class="info-section">
+                        <h3><i class="fa-solid fa-gift"></i> Benefits</h3>
+                        <ul id="modal-benefits"></ul>
+                    </div>
+                    <div class="info-section">
+                        <h3><i class="fa-solid fa-clipboard-list"></i> How to Apply</h3>
+                        <ol id="modal-steps"></ol>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="#" target="_blank" class="apply-btn" id="modal-link">
+                        Visit Official Website <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Load language dictionary then schemes logic -->
+    <script src="lang.js"></script>
+    <script src="schemes.js"></script>
+</body>
+</html>

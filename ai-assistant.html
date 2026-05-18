@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - Krishi AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header secondary-header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="header-title">
+                <h2>AI Assistant</h2>
+            </div>
+            <div class="header-actions">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </div>
+        </header>
+
+        <main class="chat-container">
+            <div class="chat-messages" id="chat-messages">
+                <div class="message ai-message">
+                    <div class="message-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="message-bubble">
+                        Hello! I'm Krishi AI. How can I help you with your farming today?
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="whatsapp-input-container">
+            <div class="whatsapp-input-bar">
+                <i class="fa-regular fa-face-smile icon-muted"></i>
+                <input type="text" id="chat-input" placeholder="Message" autocomplete="off">
+                <i class="fa-solid fa-paperclip icon-muted"></i>
+            </div>
+            <button class="whatsapp-fab" id="fab-btn">
+                <i class="fa-solid fa-microphone" id="mic-icon"></i>
+                <i class="fa-solid fa-paper-plane hidden" id="send-icon"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Profile - Krishi AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Firebase Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth-guard.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header secondary-header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="header-title">
+                <h2>My Profile</h2>
+            </div>
+            <div class="header-actions">
+                <button id="edit-btn" class="edit-action-btn">Edit</button>
+            </div>
+        </header>
+
+        <main class="profile-content">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="avatar-wrapper">
+                    <img src="https://ui-avatars.com/api/?name=Farmer&background=2ecc71&color=fff&size=120" id="profile-avatar" alt="Profile">
+                    <button class="change-photo-btn hidden" id="change-photo-btn">
+                        <i class="fa-solid fa-camera"></i>
+                    </button>
+                </div>
+                <h3 id="display-name">Farmer Name</h3>
+                <p id="display-location"><i class="fa-solid fa-location-dot"></i> <span>Village Name</span></p>
+            </div>
+
+            <!-- Profile Form -->
+            <div class="profile-card">
+                <form id="profile-form">
+                    <div class="form-group">
+                        <label for="p-name">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" id="p-name" placeholder="Enter your full name" required disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="p-village">Village / District</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <input type="text" id="p-village" placeholder="e.g., Ludhiana, Punjab" required disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="p-land">Land Size (in Acres)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-ruler-combined"></i>
+                            <input type="number" id="p-land" placeholder="e.g., 5" step="0.1" min="0" required disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="p-soil">Soil Type</label>
+                        <div class="input-wrapper select-wrapper">
+                            <i class="fa-solid fa-mound"></i>
+                            <select id="p-soil" disabled>
+                                <option value="" disabled selected>Select Soil Type</option>
+                                <option value="Alluvial">Alluvial Soil</option>
+                                <option value="Black">Black Soil (Regur)</option>
+                                <option value="Red">Red Soil</option>
+                                <option value="Laterite">Laterite Soil</option>
+                                <option value="Sandy">Sandy / Arid Soil</option>
+                                <option value="Clay">Clay Soil</option>
+                                <option value="Loamy">Loamy Soil</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="p-crops">Crops Grown</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-wheat-awn"></i>
+                            <input type="text" id="p-crops" placeholder="e.g., Wheat, Rice, Sugarcane" required disabled>
+                        </div>
+                        <small class="help-text">Separate multiple crops with commas</small>
+                    </div>
+
+                    <div class="action-buttons hidden" id="action-buttons">
+                        <button type="button" class="btn-cancel" id="cancel-btn">Cancel</button>
+                        <button type="submit" class="btn-save" id="save-btn">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- App Settings Shortcut -->
+            <div class="settings-section">
+                <h3>App Settings</h3>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <i class="fa-solid fa-language"></i>
+                        <span data-i18n="lang_setting">Language</span>
+                    </div>
+                    <div class="setting-value">
+                        <select id="lang-switcher" class="lang-select">
+                            <option value="en">English</option>
+                            <option value="hi">हिन्दी (Hindi)</option>
+                            <option value="mr">मराठी (Marathi)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <i class="fa-solid fa-bell"></i>
+                        <span data-i18n="notif_setting">Notifications</span>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked disabled>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Logout Section -->
+            <div class="settings-section" style="margin-top: 20px;">
+                <button id="logout-btn" onclick="logoutUser()" style="width: 100%; padding: 15px; border-radius: 12px; background: #ef4444; color: white; border: none; font-size: 1rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+
+        </main>
+    </div>
+    
+    <script src="lang.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>

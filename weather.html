@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather - Krishi AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="weather.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header secondary-header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="header-title">
+                <h2>Local Weather</h2>
+            </div>
+            <div class="header-actions">
+                <i class="fa-solid fa-location-dot" id="location-btn" style="cursor: pointer;"></i>
+            </div>
+        </header>
+
+        <main class="weather-content" id="weather-content">
+            <div class="search-box" style="margin-bottom: 20px; display: flex; background: white; border-radius: 16px; padding: 8px 16px; box-shadow: var(--shadow); border: 1px solid rgba(16, 185, 129, 0.2);">
+                <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted); margin-top: 12px; margin-right: 10px;"></i>
+                <input type="text" id="city-search" placeholder="Search any location..." style="border: none; outline: none; flex: 1; font-size: 1rem; color: var(--text-main); font-family: inherit;">
+                <button id="search-btn" style="background: var(--primary-green); color: white; border: none; border-radius: 10px; padding: 10px 20px; font-weight: 600; cursor: pointer;">Search</button>
+            </div>
+            
+            <div class="loading-state" id="loading-state">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <p>Getting your location and weather...</p>
+            </div>
+            
+            <div class="weather-data hidden" id="weather-data">
+                <div class="current-weather">
+                    <h3 id="location-name">Your Location</h3>
+                    <p class="date" id="current-date">Today</p>
+                    
+                    <div class="temp-display">
+                        <i class="fa-solid fa-cloud-sun weather-main-icon" id="current-icon"></i>
+                        <h1 id="current-temp">--°</h1>
+                    </div>
+                    
+                    <p class="weather-desc" id="current-desc">--</p>
+                    
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <i class="fa-solid fa-droplet"></i>
+                            <span id="humidity">--%</span>
+                            <small>Humidity</small>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-solid fa-wind"></i>
+                            <span id="wind-speed">-- km/h</span>
+                            <small>Wind</small>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-solid fa-cloud-rain"></i>
+                            <span id="rain-chance">--%</span>
+                            <small>Rain Chance</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forecast-section">
+                    <h3>7-Day Forecast</h3>
+                    <div class="forecast-list" id="forecast-list">
+                        <!-- Forecast items will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="lang.js"></script>
+    <script src="weather.js"></script>
+</body>
+</html>

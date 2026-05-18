@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication - Krishi AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Firebase Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <div class="app-container auth-bg">
+        <div class="auth-wrapper">
+            <div class="auth-header">
+                <h1>Krishi AI</h1>
+                <p>Your smart farming assistant</p>
+            </div>
+
+            <div class="auth-card">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchTab('login')">Login</button>
+                    <button class="auth-tab" onclick="switchTab('signup')">Sign Up</button>
+                </div>
+
+                <!-- Login Section -->
+                <div id="login-section" class="auth-section active">
+                    <div class="login-methods">
+                        <button class="method-btn active" onclick="switchLoginMethod('email')">Email</button>
+                        <button class="method-btn" onclick="switchLoginMethod('phone')">Mobile (OTP)</button>
+                    </div>
+
+                    <!-- Email Login -->
+                    <form id="email-login-form" class="auth-form">
+                        <div class="input-group">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="login-email" placeholder="Email Address" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="login-password" placeholder="Password" required>
+                        </div>
+                        <div class="auth-options">
+                            <a href="#" onclick="forgotPassword()">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="submit-btn" id="login-btn">Login</button>
+                    </form>
+
+                    <!-- Phone Login -->
+                    <form id="phone-login-form" class="auth-form hidden">
+                        <div id="phone-input-step">
+                            <div class="input-group">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="tel" id="login-phone" placeholder="+91 9876543210" required>
+                            </div>
+                            <div id="recaptcha-container" style="margin-top: 10px;"></div>
+                            <button type="button" class="submit-btn" id="send-otp-btn" onclick="sendOTP()">Send OTP</button>
+                        </div>
+                        
+                        <div id="otp-input-step" class="hidden">
+                            <div class="input-group">
+                                <i class="fa-solid fa-message"></i>
+                                <input type="number" id="login-otp" placeholder="Enter 6-digit OTP">
+                            </div>
+                            <button type="button" class="submit-btn" id="verify-otp-btn" onclick="verifyOTP()">Verify & Login</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Signup Section -->
+                <div id="signup-section" class="auth-section hidden">
+                    <form id="signup-form" class="auth-form">
+                        <div class="input-group">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" id="signup-name" placeholder="Full Name" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-phone"></i>
+                            <input type="tel" id="signup-phone" placeholder="Mobile Number (+91...)" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <input type="text" id="signup-city" placeholder="City / Village" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="signup-email" placeholder="Email Address" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="signup-password" placeholder="Password (min 6 chars)" required>
+                        </div>
+                        <button type="submit" class="submit-btn" id="signup-btn">Create Account</button>
+                    </form>
+                </div>
+
+                <div id="auth-error" class="error-msg hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

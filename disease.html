@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Scan - Krishi AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="disease.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header secondary-header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="header-title">
+                <h2>Disease Scan</h2>
+            </div>
+            <div class="header-actions">
+                <i class="fa-solid fa-circle-info" style="cursor: pointer;"></i>
+            </div>
+        </header>
+
+        <main class="disease-content" id="disease-content">
+            <div class="upload-section" id="upload-section">
+                <p class="section-desc">Upload a clear photo of the affected crop leaf to detect diseases.</p>
+                
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-placeholder" id="upload-placeholder">
+                        <div class="icon-circle">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <h3>No Image Selected</h3>
+                        <p>Take a photo or choose from gallery</p>
+                    </div>
+                    <img id="image-preview" class="hidden" alt="Crop Preview">
+                </div>
+
+                <div class="upload-options" style="display: flex; gap: 15px; margin-bottom: 20px;">
+                    <input type="file" id="camera-upload" accept="image/*" capture="environment" class="hidden-input">
+                    <label for="camera-upload" class="btn-primary" style="flex: 1; margin: 0; padding: 12px; font-size: 1rem;">
+                        <i class="fa-solid fa-camera"></i> Camera
+                    </label>
+
+                    <input type="file" id="gallery-upload" accept="image/*" class="hidden-input">
+                    <label for="gallery-upload" class="btn-secondary" style="flex: 1; margin: 0; padding: 12px; font-size: 1rem;">
+                        <i class="fa-regular fa-images"></i> Gallery
+                    </label>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-primary" id="scan-btn" disabled>
+                        <i class="fa-solid fa-microscope"></i> Analyze Image
+                    </button>
+                    <button class="btn-secondary hidden" id="retake-btn">
+                        <i class="fa-solid fa-rotate-right"></i> Choose Another
+                    </button>
+                </div>
+            </div>
+
+            <div class="scanning-state hidden" id="scanning-state">
+                <div class="scanner-animation">
+                    <div class="scanner-line"></div>
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <h3>Analyzing Plant Health...</h3>
+                <p>Checking against our disease database</p>
+            </div>
+
+            <div class="results-section hidden" id="results-section">
+                <div class="result-card">
+                    <div class="result-header">
+                        <div class="status-indicator warning">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div class="disease-info">
+                            <h3 id="disease-name">Early Blight</h3>
+                            <span class="confidence" id="confidence-level">94% Match</span>
+                        </div>
+                    </div>
+                    
+                    <div class="treatment-box">
+                        <h4><i class="fa-solid fa-prescription-bottle-medical"></i> Recommended Treatment</h4>
+                        <ul class="treatment-list" id="treatment-list">
+                            <li>Remove and destroy affected lower leaves.</li>
+                            <li>Apply a copper-based fungicide immediately.</li>
+                            <li>Ensure proper spacing for good air circulation.</li>
+                            <li>Avoid overhead watering to keep leaves dry.</li>
+                        </ul>
+                    </div>
+
+                    <div class="product-recommendation">
+                        <h4>Recommended Products</h4>
+                        <div class="product-item">
+                            <i class="fa-solid fa-spray-can"></i>
+                            <div>
+                                <h5>Copper Oxychloride 50% WP</h5>
+                                <span>Organic Fungicide • 500g</span>
+                            </div>
+                            <button class="buy-btn">₹250</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="lang.js"></script>
+    <script src="disease.js"></script>
+</body>
+</html>
